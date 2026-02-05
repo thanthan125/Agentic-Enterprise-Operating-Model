@@ -1,0 +1,14 @@
+# Retention Policy (Internal)
+- Incentives must be policy-compliant.
+- No discriminatory pricing.
+- Win-back offers must be approved if they change pricing/benefits.
+- Any pricing-related change requires Finance + Compliance approvals.
+- Retention actions must not increase customer acquisition cost or violate approved budgets.
+- Pricing, premium, or benefit changes for retention require prior Finance and Compliance approval.
+- Discriminatory pricing or differential treatment based on protected attributes is strictly prohibited.
+- Win-back offers involving pricing or coverage changes require explicit Finance and Compliance sign-off.
+- All retention decisions must be explainable, traceable, and auditable.
+- Customer data used for retention must comply with data privacy and regulatory requirements.
+- Retention KPIs must never incentivize claim denial, benefit reduction, or customer coercion.
+- Any retention strategy with compliance risk must be escalated and paused immediately.
+- Compliance holds final override authority on all retention-related decisions.

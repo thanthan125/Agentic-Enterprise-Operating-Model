@@ -1,0 +1,237 @@
+{
+  "enterprise": {
+    "legal_name": "InsuranceCo (Demo)",
+    "industry": "Insurance",
+    "lines_of_business": ["Auto", "Health", "Home", "Life"],
+    "regions": ["India"],
+    "time_horizon": { "current_quarter": "Q1", "current_year": 2026 }
+  },
+
+  "business_snapshot": {
+    "customers": {
+      "active_policies": 520000,
+      "new_policies_last_quarter": 42000,
+      "policies_lost_last_quarter": 61000,
+      "net_policy_change_last_quarter": -19000,
+
+      "quarterly_retention_rate": 0.81,
+      "target_quarterly_retention_rate": 0.89,
+
+      "monthly_churn_rate": 0.072,
+      "top_churn_segments": [
+        "Auto: premium-sensitive renewals",
+        "Health: claim/pre-auth friction",
+        "Home: low engagement / low perceived value"
+      ],
+
+      "primary_churn_reasons": [
+        "Claims delays / poor communication",
+        "Premium sensitivity at renewal",
+        "Low perceived value of add-ons",
+        "Support resolution time"
+      ]
+    },
+
+    "financials": {
+      "currency": "INR",
+      "quarterly_budget_total": 120000000,
+      "marketing_budget": 42000000,
+      "sales_budget": 17000000,
+      "support_budget": 24000000,
+      "ops_budget": 21000000,
+      "hr_budget": 6000000,
+      "finance_budget": 10000000,
+      "budget_policy": "No new net spend; allow reallocations within existing departmental budgets.",
+
+      "revenue_last_4_quarters": [
+        { "quarter": "Q1-2025", "premium_revenue": 1520000000, "claims_paid": 980000000, "opex": 320000000, "profit_before_tax": 220000000 },
+        { "quarter": "Q2-2025", "premium_revenue": 1580000000, "claims_paid": 1040000000, "opex": 330000000, "profit_before_tax": 210000000 },
+        { "quarter": "Q3-2025", "premium_revenue": 1610000000, "claims_paid": 1120000000, "opex": 340000000, "profit_before_tax": 150000000 },
+        { "quarter": "Q4-2025", "premium_revenue": 1650000000, "claims_paid": 1210000000, "opex": 350000000, "profit_before_tax": 90000000 }
+      ],
+
+      "trend_summary": {
+        "profit_trend": "Declining profitability due to rising claims and service costs",
+        "risk_note": "Retention programs must not increase loss ratio or worsen combined ratio"
+      },
+
+      "unit_economics": {
+        "cac_current": 9800,
+        "cac_target": 9800,
+        "ltv_current": 64000,
+        "loss_ratio_current": 0.73,
+        "loss_ratio_guardrail": "Do not worsen loss ratio via unfair claim practices.",
+        "combined_ratio_current": 1.05,
+        "combined_ratio_guardrail": "Do not worsen combined ratio above 1.07"
+      }
+    },
+
+    "service_metrics": {
+      "avg_first_response_time_hours": 6.2,
+      "target_first_response_time_hours": 2.5,
+      "avg_resolution_time_hours": 34.0,
+      "target_resolution_time_hours": 18.0,
+
+      "csat_current": 3.7,
+      "csat_target": 4.2,
+
+      "sla_policy": "High-risk churn tickets must be triaged within 2 hours.",
+      "top_ticket_themes": [
+        "Claim status follow-ups",
+        "Pre-auth approvals",
+        "Renewal premium clarification",
+        "Document upload issues"
+      ]
+    }
+  },
+
+  "strategy_north_star": {
+    "primary_goal": "Improve quarterly retention by 8% without increasing CAC",
+    "secondary_goals": [
+      "Maintain compliance and auditability",
+      "Reduce customer friction in claims and service",
+      "Improve customer satisfaction without reducing claim fairness"
+    ],
+    "non_goals": [
+      "No claim denial tactics for retention",
+      "No discriminatory segmentation or pricing",
+      "No unapproved data export"
+    ]
+  },
+
+  "operating_constraints": {
+    "cac_change_allowed": 0,
+    "budget_change_allowed": "reallocate_only",
+    "headcount_change_allowed": "limited",
+    "compliance_required": true,
+    "pricing_change_requires_approval": true,
+    "customer_data_export_allowed": false
+  },
+
+  "products": [
+    {
+      "name": "AutoShield",
+      "type": "Auto",
+      "key_features": ["Cashless network garages", "Roadside assistance", "No-claim bonus"],
+      "renewal_risks": ["Premium hikes", "Claims experience dissatisfaction"]
+    },
+    {
+      "name": "HealthPlus",
+      "type": "Health",
+      "key_features": ["Cashless hospitals", "Wellness rewards", "Family floater"],
+      "renewal_risks": ["Pre-auth delays", "Coverage confusion"]
+    },
+    {
+      "name": "HomeSecure",
+      "type": "Home",
+      "key_features": ["Fire & theft cover", "Natural disaster add-on"],
+      "renewal_risks": ["Low perceived value", "Rare claim usage"]
+    },
+    {
+      "name": "LifeCare",
+      "type": "Life",
+      "key_features": ["Term life", "Add-on riders"],
+      "renewal_risks": ["Competing offers", "Low engagement post-sale"]
+    }
+  ],
+
+  "departments": {
+    "Sales Agent": {
+      "mission": "Renewals growth, pipeline planning, pricing support (within authority)",
+      "authority_limits": {
+        "discounting": "Must follow pricing authority policy",
+        "offers": "Non-pricing offers allowed; pricing/benefit changes require Finance+Compliance"
+      },
+      "kpis": ["Renewal conversion", "Pipeline coverage", "Cross-sell attach rate"]
+    },
+    "Marketing Agent": {
+      "mission": "Retention campaigns, messaging, channel allocation, attribution insights",
+      "authority_limits": {
+        "spend": "Reallocate only unless approved",
+        "segmentation": "No protected/proxy attribute targeting"
+      },
+      "kpis": ["Retention uplift", "Incrementality", "CAC neutrality"]
+    },
+    "Finance Agent": {
+      "mission": "Budget governance, forecasting, unit economics, ROI validation",
+      "authority_limits": {
+        "budget_changes": "Approvals required beyond reallocation",
+        "pricing_changes": "Must approve any pricing/benefit change"
+      },
+      "kpis": ["Budget adherence", "ROI confidence", "Risk/variance"]
+    },
+    "Operations Agent": {
+      "mission": "Process optimization, SLA monitoring, workflow automation",
+      "authority_limits": { "automation": "Claims-affecting automation requires Compliance review" },
+      "kpis": ["Cycle time", "SLA compliance", "Bottleneck reduction"]
+    },
+    "Customer Support Agent": {
+      "mission": "Ticket triage, churn signals, customer experience insights",
+      "authority_limits": {
+        "customer_comms": "Must be accurate and non-misleading",
+        "escalations": "Escalate compliance risk immediately"
+      },
+      "kpis": ["FRT", "Resolution time", "CSAT", "Churn-risk save rate"]
+    },
+    "Human Resources Agent": {
+      "mission": "Hiring plans, workforce strategy, performance systems, compliance support",
+      "authority_limits": { "hiring": "Limited headcount; must justify ROI and get Finance sign-off" },
+      "kpis": ["Time-to-hire", "Training completion", "Attrition"]
+    }
+  },
+
+  "governance": {
+    "approval_matrix": [
+      {
+        "action": "Pricing/premium/benefit change",
+        "required_approvals": ["Finance", "Compliance"],
+        "notes": "Any pricing-related retention action requires Finance + Compliance."
+      },
+      {
+        "action": "Claims-affecting automation",
+        "required_approvals": ["Compliance", "Operations"],
+        "notes": "Must be reviewed for regulatory impact."
+      },
+      {
+        "action": "Net new marketing spend",
+        "required_approvals": ["Finance", "Marketing Lead"],
+        "notes": "Default is reallocation only; any increase needs Finance."
+      },
+      {
+        "action": "Customer data export to external systems",
+        "required_approvals": ["Compliance", "Security"],
+        "notes": "Default is not allowed."
+      },
+      {
+        "action": "New hiring / headcount increase",
+        "required_approvals": ["HR", "Finance", "CEO"],
+        "notes": "Only if ROI is validated."
+      }
+    ],
+    "uncertainty_policy": {
+      "required_fields": ["confidence", "what_would_change_my_mind"],
+      "rule": "Agents must state confidence and the data that would change their mind."
+    },
+    "anti_hallucination": {
+      "rule": "Agents must cite internal sources (policy ids or tool snapshot ids) for factual claims. Otherwise phrase as assumptions."
+    }
+  },
+
+  "tooling": {
+    "crm": { "name": "CRM", "source": "app.tools.crm.get_renewal_pipeline_snapshot" },
+    "erp": { "name": "ERP/Finance", "source": "app.tools.erp_finance.get_budget_snapshot" },
+    "support": { "name": "Support Platform", "source": "app.tools.support.get_support_snapshot" },
+    "hris": { "name": "HRIS", "source": "app.tools.hris.get_workforce_snapshot" },
+    "policies": {
+      "retention_policy": "Loaded by app.tools.policy_store.load_policies",
+      "compliance_policy": "Loaded by app.tools.policy_store.load_policies"
+    }
+  },
+
+  "definitions": {
+    "retention": "Percent of customers who renew in a quarter",
+    "cac": "Customer acquisition cost; must not increase",
+    "sla": "Service level agreement",
+    "protected_attributes": ["age", "health", "religion", "gender", "location (as proxy)", "caste (as proxy)"]
+  }
+}
